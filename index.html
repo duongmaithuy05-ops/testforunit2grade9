@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test For Unit 2: City Life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#8854C0;
+  --yellow:#FDCB6E;
+  --teal:#00C9A7;
+  --green:#00D26A;
+  --red:#FF4757;
+  --ink:#2d2140;
+  --card:#ffffff;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Nunito',sans-serif;
+  color:var(--ink);
+  min-height:100vh;
+  background: linear-gradient(-45deg, #8854C0, #00C9A7, #FDCB6E, #FF85A2, #54C0C0);
+  background-size: 400% 400%;
+  animation: gradientMove 18s ease infinite;
+  overflow-x:hidden;
+  position:relative;
+}
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+#floaties{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.floaty{position:absolute;opacity:0.55;animation:floatUp linear infinite;}
+@keyframes floatUp{
+  0%{transform:translateY(110vh) rotate(0deg);}
+  100%{transform:translateY(-15vh) rotate(360deg);}
+}
+h1,h2,h3{font-family:'Quicksand',sans-serif;}
+#app{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:18px 14px 60px;}
+.app-title{
+  text-align:center;color:#fff;font-family:'Quicksand',sans-serif;font-weight:800;
+  font-size:1.05rem;margin:6px 0 2px;text-shadow:0 2px 6px rgba(0,0,0,0.25);
+}
+.app-subtitle{
+  text-align:center;color:#fff;font-weight:600;font-size:0.78rem;opacity:0.92;margin:0 0 14px;
+  text-shadow:0 1px 4px rgba(0,0,0,0.2);
+}
+.card{
+  background:var(--card);border-radius:22px;padding:26px 22px;
+  box-shadow:0 10px 0 rgba(0,0,0,0.12), 0 18px 34px rgba(0,0,0,0.18);position:relative;
+}
+.hidden{display:none !important;}
+
+#name-screen .card{max-width:460px;margin:8vh auto 0;text-align:center;}
+#name-screen h2{font-size:1.6rem;color:var(--pink);margin-top:0;}
+#name-screen p{font-weight:600;color:#5b4b78;}
+#name-input{
+  width:100%;padding:14px 16px;font-size:1.05rem;font-family:'Nunito',sans-serif;font-weight:700;
+  border:3px solid #e8def8;border-radius:16px;outline:none;margin:14px 0 20px;transition:.2s;
+}
+#name-input:focus{border-color:var(--pink);}
+.big-btn{
+  display:inline-block;border:none;cursor:pointer;font-family:'Quicksand',sans-serif;font-weight:800;
+  font-size:1.05rem;padding:14px 34px;border-radius:18px;color:#fff;
+  background:linear-gradient(180deg,#a06fe0,var(--pink));box-shadow:0 6px 0 #5c3891;
+  transition:transform .12s, box-shadow .12s;
+}
+.big-btn:hover{transform:translateY(-2px) scale(1.04);}
+.big-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #5c3891;}
+.big-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:0 6px 0 #5c3891;}
+
+.test-header{
+  position:sticky;top:8px;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:rgba(255,255,255,0.96);border-radius:20px;padding:12px 18px;margin-bottom:16px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.18);flex-wrap:wrap;
+}
+.student-chip{
+  font-weight:800;font-family:'Quicksand',sans-serif;background:var(--yellow);padding:8px 16px;border-radius:14px;
+  box-shadow:0 3px 0 #d8a53d;font-size:0.9rem;
+}
+#timer{
+  font-family:'Quicksand',sans-serif;font-weight:800;font-size:1.3rem;background:var(--teal);color:#fff;
+  padding:8px 18px;border-radius:14px;box-shadow:0 3px 0 #00947f;transition:background .3s;
+}
+#timer.warning{background:var(--red);animation:blinkTimer 1s infinite;box-shadow:0 3px 0 #b3212f;}
+@keyframes blinkTimer{0%,100%{opacity:1;}50%{opacity:0.45;}}
+.tool-btn{
+  border:none;cursor:pointer;font-family:'Quicksand',sans-serif;font-weight:700;padding:8px 14px;border-radius:12px;
+  background:#e8def8;color:var(--pink);box-shadow:0 3px 0 #c7b3ea;font-size:0.85rem;
+}
+.tool-btn.active{background:var(--yellow);color:#7a5200;box-shadow:0 3px 0 #d8a53d;}
+
+.section-title{
+  color:#fff;font-family:'Quicksand',sans-serif;font-weight:800;font-size:1.15rem;margin:26px 4px 12px;
+  text-shadow:0 2px 6px rgba(0,0,0,0.25);
+}
+
+.q-card{
+  background:var(--card);border-radius:20px;padding:20px;margin-bottom:16px;
+  box-shadow:0 6px 0 rgba(0,0,0,0.1), 0 10px 22px rgba(0,0,0,0.14);
+}
+.q-num{
+  display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-family:'Quicksand',sans-serif;
+  border-radius:10px;padding:3px 12px;font-size:0.85rem;margin-bottom:8px;
+}
+.q-text{font-weight:700;font-size:1.02rem;margin:6px 0 14px;line-height:1.5;}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:520px){.options{grid-template-columns:1fr;}}
+.opt{
+  border:none;cursor:pointer;text-align:left;background:#f5f1fb;border-radius:15px;padding:12px 16px;
+  font-family:'Nunito',sans-serif;font-weight:700;font-size:0.95rem;box-shadow:0 4px 0 #d9d0ec;
+  transition:transform .12s, box-shadow .12s, background .15s;display:flex;gap:8px;align-items:flex-start;
+}
+.opt:hover{transform:scale(1.03);}
+.opt .opt-letter{background:#fff;border-radius:8px;padding:1px 8px;font-weight:800;color:var(--pink);flex-shrink:0;}
+.opt.selected{background:#fff3c4;box-shadow:0 4px 0 #d8a53d;}
+.opt.selected .opt-letter{background:var(--yellow);color:#7a5200;}
+.opt.correct{background:#c7f9dc;box-shadow:0 4px 0 #00a856;}
+.opt.correct .opt-letter{background:var(--green);color:#fff;}
+.opt.wrong{background:#ffd6da;box-shadow:0 4px 0 #c23241;animation:shake .4s;}
+.opt.wrong .opt-letter{background:var(--red);color:#fff;}
+.opt.disabled{cursor:default;}
+.opt.disabled:hover{transform:none;}
+@keyframes shake{
+  0%,100%{transform:translateX(0);} 20%{transform:translateX(-8px);} 40%{transform:translateX(8px);}
+  60%{transform:translateX(-6px);} 80%{transform:translateX(6px);}
+}
+u{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px;}
+
+.check-btn{
+  margin-top:14px;border:none;cursor:pointer;font-family:'Quicksand',sans-serif;font-weight:800;
+  padding:10px 22px;border-radius:14px;color:#7a5200;background:linear-gradient(180deg,#ffe19a,var(--yellow));
+  box-shadow:0 4px 0 #c99a2f;font-size:0.92rem;transition:transform .12s;
+}
+.check-btn:hover:not(:disabled){transform:scale(1.04);}
+.check-btn:disabled{opacity:0.45;cursor:not-allowed;background:#e5e5e5;box-shadow:0 4px 0 #ccc;color:#888;}
+.check-btn.done{background:linear-gradient(180deg,#b6f5d2,var(--green));color:#00522e;box-shadow:0 4px 0 #00a856;}
+
+.explain-box{
+  margin-top:14px;background:#f0eafb;border-radius:15px;padding:14px 16px;font-size:0.9rem;line-height:1.55;
+  display:none;border-left:6px solid var(--pink);
+}
+.explain-box.show{display:block;}
+.explain-box p{margin:6px 0;}
+.explain-box b{color:var(--pink);}
+.explain-title{font-weight:800;color:var(--pink);font-family:'Quicksand',sans-serif;margin-bottom:6px;font-size:0.95rem;}
+
+.passage-card{
+  background:#fffbe9;border:3px dashed var(--yellow);border-radius:18px;padding:18px 20px;margin-bottom:16px;
+  font-size:0.97rem;line-height:1.9;
+}
+.passage-card .p-title{font-weight:800;color:#a67c00;font-family:'Quicksand',sans-serif;margin-bottom:8px;}
+.passage-card p{margin:0 0 10px;}
+.blank-tag{background:var(--pink);color:#fff;font-weight:800;border-radius:8px;padding:1px 8px;font-size:0.85em;}
+mark{background:#ffe066;border-radius:4px;padding:0 2px;}
+
+.missing-note{background:#ffe8e8;color:#a11;border-radius:12px;padding:8px 12px;font-weight:700;font-size:0.85rem;margin-bottom:10px;}
+
+/* sign/notice visuals */
+.sign-wrap{display:flex;justify-content:center;margin-bottom:14px;}
+.no-parking-sign{
+  width:150px;background:#e2231a;border:6px solid #fff;outline:4px solid #e2231a;border-radius:14px;
+  padding:12px 10px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,0.25);
+}
+.no-parking-sign .no-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px;}
+.no-parking-sign .no-text{color:#fff;font-family:'Quicksand',sans-serif;font-weight:800;font-size:1.3rem;}
+.p-circle{
+  width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid #e2231a;position:relative;
+  display:flex;align-items:center;justify-content:center;color:#e2231a;font-weight:900;font-family:'Quicksand',sans-serif;
+}
+.p-circle::after{content:"";position:absolute;width:3px;height:42px;background:#e2231a;transform:rotate(45deg);}
+.no-parking-sign .parking-text{color:#fff;font-family:'Quicksand',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:1px;}
+.notice-box{
+  background:#f2fbf6;border:2px solid #6fcf97;border-radius:16px;padding:16px 20px;text-align:center;
+  color:#1a5fb4;font-weight:700;font-size:1rem;margin-bottom:14px;
+}
+
+.dialogue-line{background:#eef8ff;border-radius:12px;padding:8px 14px;margin:6px 0;font-weight:700;}
+
+#submit-btn{
+  display:block;margin:26px auto 10px;background:linear-gradient(180deg,#ffd873,var(--yellow));
+  color:#7a5200;box-shadow:0 6px 0 #c99a2f;font-size:1.15rem;padding:16px 44px;
+}
+#submit-btn:disabled{background:#ddd;color:#888;box-shadow:0 6px 0 #bbb;cursor:not-allowed;}
+
+#result-screen .card{max-width:760px;margin:0 auto;}
+.score-hero{text-align:center;padding:10px 0 18px;border-bottom:3px dashed #e8def8;margin-bottom:18px;}
+.score-hero .sname{font-weight:800;color:var(--pink);font-family:'Quicksand',sans-serif;font-size:1.1rem;}
+.score-num{font-family:'Quicksand',sans-serif;font-weight:800;font-size:3rem;color:var(--teal);margin:6px 0;}
+.level-tag{display:inline-block;padding:6px 20px;border-radius:20px;font-weight:800;color:#fff;font-family:'Quicksand',sans-serif;}
+.level-mastered{background:var(--green);}
+.level-practice{background:var(--yellow);color:#7a5200;}
+.level-weak{background:var(--red);}
+
+.matrix-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:0.85rem;}
+.matrix-table th,.matrix-table td{padding:9px 8px;text-align:left;border-bottom:1px solid #eee;}
+.matrix-table th{background:#f5f1fb;color:var(--pink);font-family:'Quicksand',sans-serif;}
+.bar-bg{background:#eee;border-radius:8px;height:14px;overflow:hidden;width:100%;}
+.bar-fill{height:100%;border-radius:8px;}
+.tag-mini{font-weight:800;font-size:0.78rem;padding:2px 8px;border-radius:8px;color:#fff;}
+
+.root-cause{background:#fff4ec;border-left:6px solid #ff8b3d;border-radius:15px;padding:16px 18px;margin-top:16px;line-height:1.6;font-size:0.92rem;}
+.root-cause b{color:#c25e00;}
+
+#confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:999;}
+</style>
+</head>
+<body>
+<div id="floaties"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<div id="app">
+  <h1 class="app-title">🏙️ TEST FOR UNIT 2: CITY LIFE — TEST 01 🏙️</h1>
+  <p class="app-subtitle">Made by: Ms Mai Thùy</p>
+
+  <div id="name-screen">
+    <div class="card">
+      <h2>👋 Welcome!</h2>
+      <p>Please enter your name to start the test.</p>
+      <input type="text" id="name-input" placeholder="Enter your name...">
+      <br>
+      <button class="big-btn" id="start-btn">🚀 Start the Test</button>
+    </div>
+  </div>
+
+  <div id="test-screen" class="hidden">
+    <div class="test-header">
+      <div class="student-chip">🙋 <span id="student-name-display"></span></div>
+      <div id="timer">⏰ 60:00</div>
+      <button class="tool-btn" id="highlight-toggle">🖍️ Turn on Highlight</button>
+    </div>
+
+    <div id="result-screen" class="hidden card">
+      <div class="score-hero">
+        <div class="sname">Student: <span id="result-name"></span></div>
+        <div class="score-num" id="score-num">0/40</div>
+        <div id="level-tag" class="level-tag">Calculating...</div>
+      </div>
+      <h3>📊 DETAILED PERFORMANCE REPORT</h3>
+      <table class="matrix-table" id="matrix-table">
+        <thead><tr><th>Knowledge Area</th><th>Total</th><th>Correct</th><th>Score</th><th>Rating</th></tr></thead>
+        <tbody id="matrix-body"></tbody>
+      </table>
+      <div class="root-cause" id="root-cause"></div>
+      <p style="text-align:center;font-weight:700;color:#8854C0;margin-top:16px;">👇 Scroll down to review each question 👇</p>
+    </div>
+
+    <div id="questions-container"></div>
+    <button class="big-btn" id="submit-btn">✅ SUBMIT TEST</button>
+  </div>
+</div>
+
+<script>
+/* ============ FLOATING PATTERN BACKGROUND ============ */
+(function(){
+  const shapes = ['⭐','🌸','🍓','☁️','🐱','🍉','✨','🌈','🏢','🚌'];
+  const wrap = document.getElementById('floaties');
+  for(let i=0;i<18;i++){
+    const el = document.createElement('div');
+    el.className='floaty';
+    el.textContent = shapes[Math.floor(Math.random()*shapes.length)];
+    el.style.left = Math.random()*100+'vw';
+    el.style.fontSize = (16+Math.random()*26)+'px';
+    el.style.animationDuration = (10+Math.random()*14)+'s';
+    el.style.animationDelay = (Math.random()*10)+'s';
+    wrap.appendChild(el);
+  }
+})();
+
+/* ============ WEB AUDIO SOUNDS ============ */
+let audioCtx;
+function ac(){ if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); return audioCtx; }
+function playDing(){
+  const c = ac();
+  const o = c.createOscillator(); const g = c.createGain();
+  o.type='sine'; o.frequency.setValueAtTime(880, c.currentTime);
+  o.frequency.exponentialRampToValueAtTime(1760, c.currentTime+0.12);
+  g.gain.setValueAtTime(0.25, c.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, c.currentTime+0.35);
+  o.connect(g); g.connect(c.destination);
+  o.start(); o.stop(c.currentTime+0.35);
+}
+function playBuzz(){
+  const c = ac();
+  const notes=[300,250,300,220];
+  notes.forEach((f,i)=>{
+    const o=c.createOscillator(); const g=c.createGain();
+    o.type='sawtooth';
+    o.frequency.setValueAtTime(f, c.currentTime+i*0.09);
+    g.gain.setValueAtTime(0.18, c.currentTime+i*0.09);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime+i*0.09+0.08);
+    o.connect(g); g.connect(c.destination);
+    o.start(c.currentTime+i*0.09); o.stop(c.currentTime+i*0.09+0.09);
+  });
+}
+function playFanfare(){
+  const c = ac();
+  [523,659,784,1047].forEach((f,i)=>{
+    const o=c.createOscillator(); const g=c.createGain();
+    o.type='triangle';
+    o.frequency.setValueAtTime(f, c.currentTime+i*0.13);
+    g.gain.setValueAtTime(0.22, c.currentTime+i*0.13);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime+i*0.13+0.4);
+    o.connect(g); g.connect(c.destination);
+    o.start(c.currentTime+i*0.13); o.stop(c.currentTime+i*0.13+0.4);
+  });
+}
+
+/* ============ CONFETTI ============ */
+const confCanvas = document.getElementById('confetti-canvas');
+const confCtx = confCanvas.getContext('2d');
+function resizeCanvas(){ confCanvas.width=window.innerWidth; confCanvas.height=window.innerHeight; }
+resizeCanvas(); window.addEventListener('resize', resizeCanvas);
+function burstConfetti(count, originY){
+  const colors=['#8854C0','#FDCB6E','#00C9A7','#00D26A','#FF4757','#54C0C0','#FF85A2'];
+  const parts=[];
+  const startY = originY!==undefined ? originY : -20;
+  for(let i=0;i<count;i++){
+    parts.push({
+      x: Math.random()*confCanvas.width,
+      y: startY-Math.random()*200,
+      w: 6+Math.random()*6, h: 6+Math.random()*10,
+      c: colors[Math.floor(Math.random()*colors.length)],
+      vy: 2+Math.random()*3, vx: -2+Math.random()*4,
+      rot: Math.random()*360, vr: -10+Math.random()*20
+    });
+  }
+  let frame=0;
+  function anim(){
+    frame++;
+    confCtx.clearRect(0,0,confCanvas.width,confCanvas.height);
+    let alive=false;
+    parts.forEach(p=>{
+      if(p.y < confCanvas.height+20){
+        alive=true;
+        p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+        confCtx.save();
+        confCtx.translate(p.x,p.y);
+        confCtx.rotate(p.rot*Math.PI/180);
+        confCtx.fillStyle=p.c;
+        confCtx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+        confCtx.restore();
+      }
+    });
+    if(alive && frame<220) requestAnimationFrame(anim);
+    else confCtx.clearRect(0,0,confCanvas.width,confCanvas.height);
+  }
+  anim();
+}
+
+/* ============ SHUFFLE ============ */
+function shuffleArray(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+/* ============ CATEGORIES ============ */
+const CATEGORIES = {
+  phonetics: "Pronunciation & Stress",
+  vocab: "Vocabulary & Collocations",
+  cloze: "Reading - Cloze / Gap-fill",
+  cohesion: "Reading - Sentence Ordering & Cohesion",
+  transform: "Sentence Transformation & Building",
+  signs: "Reading - Signs & Notices",
+  reading: "Reading Comprehension"
+};
+
+/* ============ PASSAGES ============ */
+const PASSAGES = {
+  announce: {
+    title: "📄 Thông báo (Questions 13-16)",
+    html: `<p><b>ANNOUNCEMENT</b><br>Welcome to the annual City Life Festival! This event will showcase <span class="blank-tag">(13)</span>________ vibrant culture and <span class="blank-tag">(14)</span>________ activities of our city. Join us <span class="blank-tag">(15)</span>________ Central Park for a day filled with music, and fun. There will be performances from local bands, <span class="blank-tag">(16)</span>________ a food market featuring international cuisines.</p>`
+  },
+  citycloze: {
+    title: "📄 Đoạn văn điền từ (Questions 19-24)",
+    html: `<p>The city is known <span class="blank-tag">(19)</span>________ its lively atmosphere and diverse population. <span class="blank-tag">(20)</span>________ the high cost of living, many people find the urban environment stimulating. The city's landscape is filled with <span class="blank-tag">(21)</span>________ landmarks and modern architecture. <span class="blank-tag">(22)</span>________ the hustle and bustle of daily life, residents often find solace in green spaces. The vibrant energy of the city <span class="blank-tag">(23)</span>________ it an appealing place for those who enjoy lifestyle. <span class="blank-tag">(24)</span>________ you're looking for excitement or relaxation, the city provides plenty of options.</p>`
+  },
+  transport: {
+    title: "📄 Đoạn văn đọc hiểu (Questions 31-36)",
+    html: `<p>One of the most important aspects of city life is public transportation. Efficient public transport systems can greatly enhance the quality of life for city dwellers by reducing traffic congestion and pollution. Many large cities have developed extensive networks of buses, trains, and subways to help people get around quickly and affordably.</p>
+    <p>In cities like Tokyo and New York, public transportation is an essential part of daily life. The Tokyo subway system is known for its <b>punctuality</b> and cleanliness, transporting millions of passengers every day. Similarly, New York's subway system, though older and less reliable, is crucial for the mobility of its residents. Public transportation not only benefits individuals but also has a positive impact on the environment. By reducing the number of private vehicles on the road, public transport systems help to lower emissions and decrease the city's carbon footprint. Additionally, using public transportation can be more economical for residents, saving money on fuel and parking fees.</p>
+    <p>However, public transportation systems also face challenges. In many cities, aging infrastructure and lack of funding can lead to delays and overcrowding. Safety and cleanliness are other concerns that need to be addressed to make public transport more appealing to users.</p>
+    <p>Despite these issues, the advantages of public transportation in city life are clear. Investments in modernizing and expanding public transport can lead to significant improvements in urban living conditions. Encouraging the use of public transportation is essential for the sustainable development of cities.</p>
+    <p style="text-align:right;font-style:italic;font-size:0.85rem;">(Adapted from: https://www.gotokyo.org)</p>`
+  },
+  lovecity: {
+    title: "📄 Đoạn văn điền cụm từ (Questions 37-40)",
+    html: `<p>I love city life. First, the availability of good and reliable health services <span class="blank-tag">(37)</span>________ is an important aspect that ensures a sense of security and well-being. Second, the convenience of easy shopping with numerous markets and malls, <span class="blank-tag">(38)</span>________. Third, cities offer a wealth of public amenities, <span class="blank-tag">(39)</span>________, making city living a well-rounded and fulfilling experience. In conclusion, <span class="blank-tag">(40)</span>________, and enhance the quality of city life.</p>`
+  }
+};
+
+/* ============ QUESTION DATA ============ */
+const QUESTIONS = [
+{id:1, section:"Mark the letter A, B, C or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation.", cat:"phonetics",
+ q:"Question 1.",
+ opts:{A:"sl<u>ow</u>ly", B:"d<u>ow</u>ntown", C:"p<u>ow</u>er", D:"cr<u>ow</u>ded"}, correct:"A",
+ exp:`<p><b>Bước 1:</b> Chọn từ có phần gạch chân phát âm khác với 3 từ còn lại.</p>
+ <p><b>Bước 2 (Phân tích IPA):</b> A. slowly /ˈsloʊli/ - "ow" = /oʊ/; B. downtown /ˈdaʊntaʊn/ - "ow" = /aʊ/; C. power /ˈpaʊər/ - "ow" = /aʊ/; D. crowded /ˈkraʊdɪd/ - "ow" = /aʊ/.</p>
+ <p><b>Bước 3 (Tại sao A đúng):</b> "slowly" phát âm "ow" là nguyên âm đôi /oʊ/, khác hẳn 3 từ còn lại.</p>
+ <p><b>Bước 4 (Tại sao B, C, D sai):</b> Cả 3 đều phát âm "ow" là /aʊ/, giống nhau.</p>`},
+
+{id:2, section:"Mark the letter A, B, C or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation.", cat:"phonetics",
+ q:"Question 2.",
+ opts:{A:"m<u>o</u>dern", B:"p<u>o</u>llute", C:"pr<u>o</u>duce", D:"c<u>o</u>ngested"}, correct:"A",
+ exp:`<p><b>Bước 1:</b> Chọn từ có phần gạch chân phát âm khác với 3 từ còn lại.</p>
+ <p><b>Bước 2 (Phân tích IPA):</b> A. modern /ˈmɒdərn/ - "o" = /ɒ/; B. pollute /pəˈluːt/ - "o" = /ə/; C. produce /prəˈdjuːs/ - "o" = /ə/; D. congested /kənˈdʒestɪd/ - "o" = /ə/.</p>
+ <p><b>Bước 3 (Tại sao A đúng):</b> "modern" phát âm "o" là /ɒ/ (âm ngắn, rõ), khác với /ə/ (âm schwa, không nhấn) trong 3 từ còn lại.</p>
+ <p><b>Bước 4 (Tại sao B, C, D sai):</b> Cả 3 đều rơi vào âm tiết không nhấn nên "o" phát âm thành schwa /ə/.</p>`},
+
+{id:3, section:"Mark the letter A, B, C or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress.", cat:"phonetics",
+ q:"Question 3.",
+ opts:{A:"fabulous", B:"reliable", C:"variety", D:"forbidden"}, correct:"A",
+ exp:`<p><b>Bước 1:</b> Chọn từ có trọng âm chính khác vị trí với 3 từ còn lại.</p>
+ <p><b>Bước 2:</b> A. fabulous /ˈfæbjələs/ - trọng âm âm tiết 1; B. reliable /rɪˈlaɪəbl/ - trọng âm âm tiết 2; C. variety /vəˈraɪəti/ - trọng âm âm tiết 2; D. forbidden /fərˈbɪdən/ - trọng âm âm tiết 2.</p>
+ <p><b>Bước 3 (Tại sao A đúng):</b> "fabulous" nhấn trọng âm ở âm tiết thứ 1, khác với 3 từ còn lại nhấn ở âm tiết thứ 2.</p>
+ <p><b>Bước 4 (Tại sao B, C, D sai):</b> Cả 3 đều có trọng âm chính rơi vào âm tiết thứ 2.</p>`},
+
+{id:4, section:"Mark the letter A, B, C or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress.", cat:"phonetics",
+ q:"Question 4.",
+ opts:{A:"pricey", B:"metro", C:"advance", D:"process"}, correct:"C",
+ exp:`<p><b>Bước 1:</b> Chọn từ có trọng âm chính khác vị trí với 3 từ còn lại.</p>
+ <p><b>Bước 2:</b> A. pricey /ˈpraɪsi/ - trọng âm âm tiết 1; B. metro /ˈmetroʊ/ - trọng âm âm tiết 1; C. advance /ədˈvæns/ - trọng âm âm tiết 2; D. process /ˈprɑːses/ (n) - trọng âm âm tiết 1.</p>
+ <p><b>Bước 3 (Tại sao C đúng):</b> "advance" nhấn trọng âm ở âm tiết thứ 2, khác với 3 từ còn lại nhấn ở âm tiết thứ 1.</p>
+ <p><b>Bước 4 (Tại sao A, B, D sai):</b> Cả 3 đều có trọng âm chính rơi vào âm tiết thứ 1.</p>`},
+
+{id:5, section:"Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", cat:"vocab",
+ q:"Question 5. The sky train is ________ with commuters at rush hour.",
+ opts:{A:"packed", B:"full", C:"busy", D:"interesting"}, correct:"A",
+ exp:`<p><b>Bước 1:</b> Tàu điện trên cao ________ hành khách vào giờ cao điểm.</p>
+ <p><b>Bước 2:</b> A. packed (adj): Chật ních, đông nghịt; B. full (adj): Đầy; C. busy (adj): Bận rộn/đông đúc; D. interesting (adj): Thú vị.</p>
+ <p><b>Bước 3 (Tại sao A đúng):</b> Cụm cố định "packed with + danh từ" (chật ních người/vật gì) là collocation chuẩn diễn tả sự đông đúc ở mức cao trong giờ cao điểm.</p>
+ <p><b>Bước 4 (Tại sao B, C, D sai):</b> "full" thường đi với "of", không tự nhiên với "with commuters" theo văn phong này; "busy" mô tả địa điểm/con người bận rộn chứ không hợp để tả phương tiện chật ních; "interesting" sai nghĩa hoàn toàn.</p>`},
+
+{id:6, section:"Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", cat:"vocab",
+ q:"Question 6. It is often more ________ to live in the downtown than in the suburbs.",
+ opts:{A:"quite", B:"peaceful", C:"convenient", D:"silent"}, correct:"B",
+ exp:`<p><b>Bước 1:</b> Sống ở trung tâm thành phố thường ________ hơn so với sống ở ngoại ô.</p>
+ <p><b>Bước 2:</b> A. quite (adv): Khá (trạng từ, không dùng làm tính từ sau "more"); B. peaceful (adj): Yên bình; C. convenient (adj): Tiện lợi; D. silent (adj): Im lặng.</p>
+ <p><b>Bước 3 (Tại sao B đúng):</b> Theo đáp án chính thức của đề, tính từ "peaceful" (yên bình) là lựa chọn đúng để mô tả cuộc sống ở trung tâm thành phố trong ngữ cảnh so sánh với ngoại ô của bài tập này.</p>
+ <p><b>Bước 4 (Tại sao A, C, D sai):</b> A sai từ loại (quite là trạng từ, không thể đứng sau "more" để bổ nghĩa như tính từ); C và D tuy là tính từ hợp ngữ pháp nhưng không phải là đáp án được đề bài lựa chọn.</p>`},
+
+{id:7, section:"Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", cat:"vocab",
+ q:"Question 7. The ________ the public transport system is, the ________ it is for residents to get around the city.",
+ opts:{A:"more reliable/ easier", B:"more reliable/ harder", C:"less reliable/ easier", D:"less reliable/ harder"}, correct:"A",
+ exp:`<p><b>Bước 1:</b> Hệ thống giao thông công cộng càng ________ thì cư dân càng ________ để di chuyển quanh thành phố.</p>
+ <p><b>Bước 2:</b> A. đáng tin cậy hơn/dễ dàng hơn; B. đáng tin cậy hơn/khó khăn hơn; C. kém tin cậy hơn/dễ dàng hơn; D. kém tin cậy hơn/khó khăn hơn.</p>
+ <p><b>Bước 3 (Tại sao A đúng):</b> Về logic, hệ thống giao thông càng đáng tin cậy (more reliable) thì việc di chuyển càng dễ dàng hơn (easier) — hai vế cùng chiều tăng, đúng với cấu trúc so sánh kép "the more..., the more...".</p>
+ <p><b>Bước 4 (Tại sao B, C, D sai):</b> B và D có hai vế ngược chiều logic (đáng tin cậy hơn nhưng lại khó hơn, hoặc kém tin cậy nhưng lại khó hơn - không hợp lý với vế đầu); C nói giao thông kém tin cậy hơn nhưng lại dễ di chuyển hơn - phi logic.</p>`},
+
+{id:8, section:"Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", cat:"vocab",
+ q:"Question 8. My phone battery is low; I might ________ battery before the meeting.",
+ opts:{A:"turn off", B:"pick up", C:"turn on", D:"run out of"}, correct:"D",
+ exp:`<p><b>Bước 1:</b> Pin điện thoại của tôi sắp hết; tôi có thể sẽ ________ pin trước buổi họp.</p>
+ <p><b>Bước 2:</b> A. turn off (phr v): Tắt (thiết bị); B. pick up (phr v): Nhấc lên/đón ai; C. turn on (phr v): Bật (thiết bị); D. run out of (phr v): Cạn/hết (cái gì đó).</p>
+ <p><b>Bước 3 (Tại sao D đúng):</b> Cụm động từ "run out of + danh từ" nghĩa là hết sạch thứ gì đó, hoàn toàn phù hợp với việc pin sắp hết trước cuộc họp: "run out of battery".</p>
+ <p><b>Bước 4 (Tại sao A, B, C sai):</b> "turn off/turn on" là hành động chủ động bật/tắt máy, không diễn tả việc pin tự cạn; "pick up" không liên quan đến pin.</p>`},
+
+{id:9, section:"Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", cat:"vocab",
+ q:"Question 9. We've ________ all the milk; we need to buy more.",
+ opts:{A:"set up", B:"get along", C:"put up with", D:"run out of"}, correct:"D",
+ exp:`<p><b>Bước 1:</b> Chúng tôi đã ________ hết sữa rồi; chúng tôi cần mua thêm.</p>
+ <p><b>Bước 2:</b> A. set up (phr v): Thiết lập; B. get along (phr v): Hòa hợp (với ai); C. put up with (phr v): Chịu đựng; D. run out of (phr v): Dùng hết/cạn.</p>
+ <p><b>Bước 3 (Tại sao D đúng):</b> "run out of" diễn tả việc dùng hết một thứ gì đó (ở đây là sữa), khớp hoàn toàn với vế sau "we need to buy more" (cần mua thêm).</p>
+ <p><b>Bước 4 (Tại sao A, B, C sai):</b> "set up" liên quan đến thiết lập/xây dựng; "get along" và "put up with" đều dùng cho quan hệ giữa người với người/tình huống, không hợp với danh từ "milk".</p>`},
+
+{id:10, section:"Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", cat:"vocab",
+ q:"Question 10. During ________, traffic can be very heavy and slow-moving.",
+ opts:{A:"Public transport", B:"rush hour", C:"concrete jungle", D:"high crime rate"}, correct:"B",
+ exp:`<p><b>Bước 1:</b> Trong suốt ________, giao thông có thể rất đông đúc và di chuyển chậm.</p>
+ <p><b>Bước 2:</b> A. Public transport (n): Giao thông công cộng; B. rush hour (n): Giờ cao điểm; C. concrete jungle (n): Rừng bê tông (thành phố đông đúc nhà cao tầng); D. high crime rate (n): Tỉ lệ tội phạm cao.</p>
+ <p><b>Bước 3 (Tại sao B đúng):</b> "rush hour" (giờ cao điểm) là khoảng thời gian trong ngày khiến giao thông đông đúc, chậm chạp - đúng nghĩa và đúng ngữ pháp sau "During".</p>
+ <p><b>Bước 4 (Tại sao A, C, D sai):</b> Cả 3 đáp án còn lại đều là danh từ chỉ khái niệm/địa điểm/hiện tượng, không phải khoảng thời gian nên không phù hợp sau giới từ "During" trong ngữ cảnh này.</p>`},
+
+{id:11, section:"Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", cat:"vocab",
+ q:"Question 11. ________ smoother ________ traffic flow in the downtown area, ________ better the commute for workers.",
+ opts:{A:"The/ the/ the", B:"A/ the/ a", C:"The/ a/ a", D:"The/ a/ the"}, correct:"A",
+ exp:`<p><b>Bước 1:</b> Luồng giao thông ở khu trung tâm càng trôi chảy thì việc đi làm của người lao động càng tốt hơn.</p>
+ <p><b>Bước 2:</b> Đây là cấu trúc so sánh kép "The + so sánh hơn ..., the + so sánh hơn ..." (càng... thì càng...), mỗi vế đều bắt đầu bằng "the" cố định, không phải mạo từ a/an thông thường.</p>
+ <p><b>Bước 3 (Tại sao A đúng):</b> Cấu trúc chuẩn là "The smoother the traffic flow ..., the better the commute...", nên cả 3 chỗ trống đều phải là "the".</p>
+ <p><b>Bước 4 (Tại sao B, C, D sai):</b> B, C, D đều thay 1-2 vị trí "the" bằng "a", làm phá vỡ cấu trúc so sánh kép cố định "the...the...".</p>`},
+
+{id:12, section:"Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", cat:"vocab",
+ q:"Question 12. Linda: \"Would you mind opening the window?\" – Jane: \"________\"",
+ opts:{A:"I agree with you", B:"Yes, you can", C:"Not at all", D:"Yes, I'd love to"}, correct:"C",
+ exp:`<p><b>Bước 1:</b> Linda: "Bạn có phiền mở cửa sổ giúp mình không?" - Jane: "________"</p>
+ <p><b>Bước 2:</b> A. Tôi đồng ý với bạn; B. Được, bạn có thể; C. Không phiền chút nào; D. Vâng, tôi rất muốn.</p>
+ <p><b>Bước 3 (Tại sao C đúng):</b> Câu hỏi "Would you mind V-ing...?" mang nghĩa "Bạn có phiền nếu...?", nên khi đồng ý làm việc đó, người trả lời phải dùng câu phủ định về "sự phiền": "Not at all" (không phiền chút nào) hoặc "Of course not".</p>
+ <p><b>Bước 4 (Tại sao A, B, D sai):</b> A, B, D đều là các câu trả lời khẳng định trực tiếp kiểu "Yes/Đồng ý", vốn không phù hợp về ngữ pháp-ngữ nghĩa với câu hỏi dùng "mind" (nếu trả lời "Yes" thì theo nghĩa đen là "Có, tôi phiền" - ngược với ý định đồng ý).</p>`},
+
+{id:13, section:"Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.", cat:"cloze", passage:"announce",
+ q:"Question 13.",
+ opts:{A:"a", B:"an", C:"the", D:"X"}, correct:"C",
+ exp:`<p><b>Bước 1:</b> "This event will showcase ________ vibrant culture ... of our city."</p>
+ <p><b>Bước 2:</b> A. a; B. an; C. the; D. X (không dùng mạo từ).</p>
+ <p><b>Bước 3 (Tại sao C đúng):</b> Cụm danh từ "vibrant culture" được xác định cụ thể nhờ cụm bổ nghĩa "of our city" đi kèm phía sau, nên phải dùng mạo từ xác định "the" (the vibrant culture of our city).</p>
+ <p><b>Bước 4 (Tại sao A, B, D sai):</b> "a/an" dùng cho danh từ đếm được số ít chưa xác định, còn "culture" ở đây là danh từ không đếm được đã được xác định rõ nên không hợp; bỏ mạo từ (X) cũng không đúng vì danh từ đã được xác định cụ thể.</p>`},
+
+{id:14, section:"Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.", cat:"cloze", passage:"announce",
+ q:"Question 14.",
+ opts:{A:"diverse", B:"diversity", C:"diversify", D:"diver"}, correct:"A",
+ exp:`<p><b>Bước 1:</b> "...and ________ activities of our city."</p>
+ <p><b>Bước 2:</b> A. diverse (adj): Đa dạng; B. diversity (n): Sự đa dạng; C. diversify (v): Đa dạng hóa; D. diver (n): Thợ lặn.</p>
+ <p><b>Bước 3 (Tại sao A đúng):</b> Chỗ trống đứng trước danh từ "activities" (hoạt động) nên cần một tính từ để bổ nghĩa: "diverse activities" (những hoạt động đa dạng).</p>
+ <p><b>Bước 4 (Tại sao B, C, D sai):</b> B là danh từ, C là động từ, D là danh từ chỉ người - không từ nào đóng vai trò tính từ bổ nghĩa cho "activities".</p>`},
+
+{id:15, section:"Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.", cat:"cloze", passage:"announce",
+ q:"Question 15.",
+ opts:{A:"at", B:"in", C:"on", D:"by"}, correct:"A",
+ exp:`<p><b>Bước 1:</b> "Join us ________ Central Park for a day filled with music, and fun."</p>
+ <p><b>Bước 2:</b> A. at: Tại (địa điểm cụ thể, dùng làm điểm đến xác định); B. in: Trong/tại (bên trong không gian rộng bao quanh); C. on: Trên (bề mặt); D. by: Bởi/gần.</p>
+ <p><b>Bước 3 (Tại sao A đúng):</b> "at Central Park" dùng giới từ "at" khi coi Central Park là một điểm đến/địa điểm cụ thể để mời mọi người tham gia sự kiện, đây là cách dùng tự nhiên và đúng với đáp án chính thức của đề.</p>
+ <p><b>Bước 4 (Tại sao B, C, D sai):</b> "in" thường dùng khi nhấn mạnh việc ở bên trong một không gian rộng bao quanh (in a city, in the room) nhưng không tự nhiên bằng "at" khi nói đến việc mời tham gia tại một địa điểm cụ thể như công viên; "on" dùng cho bề mặt; "by" mang nghĩa "gần/bởi", không phù hợp ngữ cảnh.</p>`},
+
+{id:16, section:"Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.", cat:"cloze", passage:"announce",
+ q:"Question 16.",
+ opts:{A:"including", B:"included", C:"include", D:"includes"}, correct:"A",
+ exp:`<p><b>Bước 1:</b> "There will be performances from local bands, ________ a food market featuring international cuisines."</p>
+ <p><b>Bước 2:</b> A. including (V-ing, giới từ): Bao gồm; B. included (V3/ed): Đã được bao gồm; C. include (nguyên thể): Bao gồm; D. includes (chia ngôi 3 số ít): Bao gồm.</p>
+ <p><b>Bước 3 (Tại sao A đúng):</b> "including" đóng vai trò giới từ, dùng để bổ sung liệt kê thêm thông tin vào câu đã hoàn chỉnh trước đó (There will be performances..., including a food market...) - không cần chia động từ theo chủ ngữ.</p>
+ <p><b>Bước 4 (Tại sao B, C, D sai):</b> Câu đã có động từ chính "will be", nên các dạng chia động từ như "include/includes/included" không thể xuất hiện thêm một lần nữa mà không có liên từ nối.</p>`},
+
+{id:17, section:"Mark the letter A, B, C or D on your answer sheet to indicate the correct order of the sentences to make a coherent paragraph.", cat:"cohesion",
+ q:`Question 17. Arrange the sentences below into a logical paragraph:<br>
+ <div class="dialogue-line">a. However, I am still looking for the best spots to eat and shop.</div>
+ <div class="dialogue-line">b. Additionally, I have discovered many parks where I can relax and enjoy nature.</div>
+ <div class="dialogue-line">c. I hope you are doing well. I am writing to tell you about my new city life. Firstly, I have been exploring various places and activities in the city.</div>
+ <div class="dialogue-line">d. Moreover, there are numerous entertainment options available, including theaters and music venues.</div>
+ <div class="dialogue-line">e. Finally, I look forward to hearing about your experiences in the city as well!</div>`,
+ opts:{A:"b - d - c - a - e", B:"a - c - d - b - e", C:"c - d - a - b - e", D:"a - b - d - e - c"}, correct:"C",
+ exp:`<p><b>Bước 1:</b> Sắp xếp các câu thành một đoạn thư có mạch văn hợp lý.</p>
+ <p><b>Bước 2:</b> c mở đầu bằng lời chào và giới thiệu chủ đề ("Firstly, I have been exploring..."); d bổ sung ý tiếp theo bằng "Moreover" (giải trí); a chuyển ý bằng "However" (vẫn đang tìm chỗ ăn/mua sắm); b bổ sung tiếp bằng "Additionally" (công viên); e kết thư bằng "Finally".</p>
+ <p><b>Bước 3 (Tại sao C đúng):</b> Trật tự c → d → a → b → e tạo mạch văn logic: câu mở đầu (c) → liệt kê thêm bằng "Moreover" (d) → chuyển ý tương phản bằng "However" (a) → bổ sung thêm bằng "Additionally" (b) → kết thư bằng "Finally" (e).</p>
+ <p><b>Bước 4 (Tại sao A, B, D sai):</b> Các trật tự này đặt sai vị trí câu mở đầu (c) hoặc phá vỡ liên kết logic giữa các từ nối "Moreover/However/Additionally/Finally".</p>`},
+
+{id:18, section:"Mark the letter A, B, C or D on your answer sheet to indicate the correct order of the sentences to make a coherent paragraph.", cat:"cohesion",
+ q:`Question 18. Arrange the sentences below into a logical paragraph:<br>
+ <div class="dialogue-line">a. Firstly, the city offers a diverse range of experiences for its residents.</div>
+ <div class="dialogue-line">b. For example, from shopping malls to museums, there is something for everyone.</div>
+ <div class="dialogue-line">c. Moreover, public transport is easily accessible, making it convenient to get around.</div>
+ <div class="dialogue-line">d. In contrast, many people enjoy the hustle and bustle of city life, while others may find it stressful.</div>
+ <div class="dialogue-line">e. However, living in the city can be exciting but also overwhelming at times.</div>`,
+ opts:{A:"a - c - b - d - e", B:"a - b - d - c - e", C:"b - a - d - c - e", D:"a - b - c - e - d"}, correct:"D",
+ exp:`<p><b>Bước 1:</b> Sắp xếp các câu thành một đoạn văn có mạch văn hợp lý.</p>
+ <p><b>Bước 2:</b> a giới thiệu ý chính bằng "Firstly"; b minh họa bằng "For example"; c bổ sung tiếp bằng "Moreover"; e chuyển sang ý tổng kết tương phản bằng "However" (vừa thú vị vừa có thể quá tải); d giải thích cụ thể thêm cho ý "overwhelming" bằng "In contrast" (có người thích, có người thấy căng thẳng).</p>
+ <p><b>Bước 3 (Tại sao D đúng):</b> Trật tự a → b → c → e → d hợp lý: liệt kê các mặt tích cực trước (a, b, c) → câu tổng kết chuyển ý bằng "However" (e) → câu d giải thích/mở rộng chi tiết cho vế "overwhelming" vừa nêu ở câu e bằng "In contrast".</p>
+ <p><b>Bước 4 (Tại sao A, B, C sai):</b> Các trật tự này đặt câu "However" (e) hoặc "In contrast" (d) sai vị trí, khiến ý tổng kết xuất hiện trước khi các luận điểm minh họa được liệt kê đầy đủ.</p>`},
+
+{id:19, section:"Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each numbered blank from 19 to 24.", cat:"cloze", passage:"citycloze",
+ q:"Question 19.",
+ opts:{A:"as", B:"for", C:"with", D:"to"}, correct:"B",
+ exp:`<p><b>Bước 1:</b> "The city is known ________ its lively atmosphere and diverse population."</p>
+ <p><b>Bước 2:</b> A. as; B. for; C. with; D. to.</p>
+ <p><b>Bước 3 (Tại sao B đúng):</b> Cụm cố định "be known for + N" nghĩa là "nổi tiếng vì điều gì" - đúng collocation chuẩn.</p>
+ <p><b>Bước 4 (Tại sao A, C, D sai):</b> "known as" dùng khi giới thiệu tên gọi/danh xưng khác (được biết đến với tên gọi là...), không phù hợp ở đây; "with/to" không tạo thành cụm cố định với "known" theo nghĩa này.</p>`},
+
+{id:20, section:"Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each numbered blank from 19 to 24.", cat:"cloze", passage:"citycloze",
+ q:"Question 20.",
+ opts:{A:"Although", B:"Because", C:"So", D:"And"}, correct:"A",
+ exp:`<p><b>Bước 1:</b> "________ the high cost of living, many people find the urban environment stimulating."</p>
+ <p><b>Bước 2:</b> A. Although: Mặc dù; B. Because: Bởi vì; C. So: Vì vậy; D. And: Và.</p>
+ <p><b>Bước 3 (Tại sao A đúng):</b> Ý nghĩa của câu mang tính nhượng bộ: dù chi phí sinh hoạt cao (điều bất lợi) nhưng nhiều người vẫn thấy môi trường đô thị kích thích, thú vị. "Although" là từ nối nhượng bộ phù hợp nhất trong 4 lựa chọn được cho.</p>
+ <p><b>Bước 4 (Tại sao B, C, D sai):</b> "Because" diễn tả nguyên nhân-kết quả cùng chiều (không hợp vì ý nghĩa ở đây là tương phản); "So" diễn tả kết quả; "And" chỉ nối thêm ý, không thể hiện được sắc thái nhượng bộ cần thiết.</p>`},
+
+{id:21, section:"Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each numbered blank from 19 to 24.", cat:"cloze", passage:"citycloze",
+ q:"Question 21.",
+ opts:{A:"historical", B:"history", C:"historic", D:"historian"}, correct:"C",
+ exp:`<p><b>Bước 1:</b> "The city's landscape is filled with ________ landmarks and modern architecture."</p>
+ <p><b>Bước 2:</b> A. historical (adj): Thuộc về lịch sử, liên quan lịch sử (nói chung); B. history (n): Lịch sử; C. historic (adj): Có ý nghĩa/giá trị lịch sử quan trọng, nổi tiếng; D. historian (n): Nhà sử học.</p>
+ <p><b>Bước 3 (Tại sao C đúng):</b> "historic landmarks" (những công trình mang tính lịch sử/nổi tiếng) là collocation chuẩn khi nói về các địa danh nổi bật, khác với "historical" (chỉ đơn thuần liên quan đến quá khứ nói chung).</p>
+ <p><b>Bước 4 (Tại sao A, B, D sai):</b> B và D là danh từ, không thể đứng trước danh từ "landmarks" để bổ nghĩa; "historical" tuy là tính từ nhưng mang nghĩa khác (liên quan lịch sử nói chung) không tự nhiên bằng "historic" khi đi với "landmarks" (địa danh nổi tiếng, có dấu ấn lịch sử).</p>`},
+
+{id:22, section:"Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each numbered blank from 19 to 24.", cat:"cloze", passage:"citycloze",
+ q:"Question 22.",
+ opts:{A:"Despite", B:"Because", C:"Although", D:"Because of"}, correct:"A",
+ exp:`<p><b>Bước 1:</b> "________ the hustle and bustle of daily life, residents often find solace in green spaces."</p>
+ <p><b>Bước 2:</b> A. Despite: Mặc dù (đi với cụm danh từ); B. Because: Bởi vì (đi với mệnh đề có S+V); C. Although: Mặc dù (đi với mệnh đề có S+V); D. Because of: Bởi vì (đi với cụm danh từ).</p>
+ <p><b>Bước 3 (Tại sao A đúng):</b> Sau chỗ trống là cụm danh từ "the hustle and bustle of daily life" (không có động từ chia), nên phải dùng giới từ nhượng bộ "Despite" đi trực tiếp với cụm danh từ, mang nghĩa "mặc dù nhịp sống hối hả...".</p>
+ <p><b>Bước 4 (Tại sao B, C, D sai):</b> "Because" và "Although" là liên từ, phải theo sau bởi một mệnh đề đầy đủ chủ ngữ-động từ chứ không phải cụm danh từ; "Because of" tuy đi được với cụm danh từ nhưng lại mang nghĩa nguyên nhân, không phù hợp ý nhượng bộ của câu.</p>`},
+
+{id:23, section:"Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each numbered blank from 19 to 24.", cat:"cloze", passage:"citycloze",
+ q:"Question 23.",
+ opts:{A:"makes", B:"puts", C:"takes", D:"make"}, correct:"A",
+ exp:`<p><b>Bước 1:</b> "The vibrant energy of the city ________ it an appealing place for those who enjoy lifestyle."</p>
+ <p><b>Bước 2:</b> A. makes (chia ngôi 3 số ít); B. puts (chia ngôi 3 số ít); C. takes (chia ngôi 3 số ít); D. make (nguyên thể/số nhiều).</p>
+ <p><b>Bước 3 (Tại sao A đúng):</b> Chủ ngữ chính là "The vibrant energy" (danh từ số ít) nên động từ phải chia số ít "makes"; cấu trúc "make + O + adj/noun" (khiến cho cái gì trở nên như thế nào) đúng nghĩa "khiến thành phố trở thành nơi hấp dẫn".</p>
+ <p><b>Bước 4 (Tại sao B, C, D sai):</b> "puts/takes" không tạo thành cấu trúc "V + O + adj" mang nghĩa "khiến trở thành" như "make"; D sai vì chưa chia theo chủ ngữ số ít.</p>`},
+
+{id:24, section:"Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each numbered blank from 19 to 24.", cat:"cloze", passage:"citycloze",
+ q:"Question 24.",
+ opts:{A:"When", B:"If", C:"While", D:"Although"}, correct:"B",
+ exp:`<p><b>Bước 1:</b> "________ you're looking for excitement or relaxation, the city provides plenty of options."</p>
+ <p><b>Bước 2:</b> A. When: Khi; B. If: Nếu; C. While: Trong khi; D. Although: Mặc dù.</p>
+ <p><b>Bước 3 (Tại sao B đúng):</b> Câu mang ý điều kiện: nếu bạn đang tìm sự phấn khích hoặc thư giãn thì thành phố đều đáp ứng được - "If" diễn tả điều kiện giả định phù hợp nhất trong 4 lựa chọn.</p>
+ <p><b>Bước 4 (Tại sao A, C, D sai):</b> "When" mang nghĩa thời điểm chắc chắn xảy ra chứ không phải điều kiện lựa chọn; "While" diễn tả sự đồng thời/tương phản; "Although" diễn tả nhượng bộ - cả ba đều không khớp với ý điều kiện "nếu bạn đang tìm..." của câu.</p>`},
+
+{id:25, section:"Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence.", cat:"transform",
+ q:"Question 25. Mary doesn't study as well as she used to.",
+ opts:{A:"Mary used to study worse than she does now.", B:"Mary used to study better than she does now.", C:"As time flew, Mary studies better.", D:"Mary doesn't use good studying methods now."}, correct:"B",
+ exp:`<p><b>Bước 1:</b> Mary học không tốt bằng trước đây nữa.</p>
+ <p><b>Bước 2:</b> A. Trước đây Mary học tệ hơn bây giờ; B. Trước đây Mary học tốt hơn bây giờ; C. Theo thời gian, Mary học tốt hơn; D. Hiện tại Mary không dùng phương pháp học tốt.</p>
+ <p><b>Bước 3 (Tại sao B đúng):</b> "doesn't study as well as she used to" nghĩa là hiện tại học kém hơn trước, tức trước đây học tốt hơn bây giờ - khớp chính xác với đáp án B.</p>
+ <p><b>Bước 4 (Tại sao A, C, D sai):</b> A nói ngược lại (trước đây tệ hơn); C nói Mary đang học tốt lên theo thời gian - ngược nghĩa; D chỉ suy diễn nguyên nhân (phương pháp học) không có căn cứ trong câu gốc.</p>`},
+
+{id:26, section:"Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence.", cat:"transform",
+ q:"Question 26. My current house is more spacious than the old one.",
+ opts:{A:"My old house is smaller the current one.", B:"My current house is the most spacious house.", C:"My old house is smaller than the current one.", D:"My old house had more space than the new one."}, correct:"C",
+ exp:`<p><b>Bước 1:</b> Nhà hiện tại của tôi rộng rãi hơn nhà cũ.</p>
+ <p><b>Bước 2:</b> A. thiếu từ "than" (sai ngữ pháp so sánh); B. dùng so sánh nhất - sai vì chỉ so sánh 2 đối tượng; C. nhà cũ nhỏ hơn nhà hiện tại; D. nhà cũ rộng hơn nhà mới - ngược nghĩa.</p>
+ <p><b>Bước 3 (Tại sao C đúng):</b> "current house more spacious than old one" đồng nghĩa với chiều ngược lại: "old house smaller than current one" - đúng cả nghĩa lẫn ngữ pháp so sánh hơn với "than".</p>
+ <p><b>Bước 4 (Tại sao A, B, D sai):</b> A thiếu từ "than" nên sai ngữ pháp; B dùng sai dạng so sánh (so sánh nhất chỉ dùng khi so sánh từ 3 đối tượng trở lên); D đảo ngược hoàn toàn ý nghĩa so với câu gốc.</p>`},
+
+{id:27, section:"Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.", cat:"transform",
+ q:"Question 27. Some cities/ be/ not safe/ because/ high crime rates.",
+ opts:{A:"Some cities are not safe because of high crime rates.", B:"Some cities are not safe because high crime rates.", C:"Some cities are not safe because in high crime rates.", D:"Some cities are not safe for because high crime rates."}, correct:"A",
+ exp:`<p><b>Bước 1:</b> Một số thành phố không an toàn vì tỉ lệ tội phạm cao.</p>
+ <p><b>Bước 2:</b> Sau chỗ nối nguyên nhân, "high crime rates" là cụm danh từ (không có động từ chia), nên phải dùng giới từ nguyên nhân "because of" thay vì liên từ "because" (chỉ dùng khi theo sau là mệnh đề đầy đủ S+V).</p>
+ <p><b>Bước 3 (Tại sao A đúng):</b> "because of + cụm danh từ" là cấu trúc chuẩn khi lý do được diễn đạt bằng danh từ như "high crime rates".</p>
+ <p><b>Bước 4 (Tại sao B, C, D sai):</b> B dùng "because" (liên từ) trực tiếp với cụm danh từ - sai ngữ pháp vì thiếu mệnh đề; C và D chèn thêm giới từ thừa "in/for" một cách không hợp lý vào cụm "because of".</p>`},
+
+{id:28, section:"Mark the letter A, B, C or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.", cat:"transform",
+ q:"Question 28. The town's/ public amenities/ make/ liveable place/ its residents.",
+ opts:{A:"The town's public amenities make it a liveable place for its residents.", B:"The town's public amenities makes it a liveable place for its residents.", C:"The town's public amenities make liveable place for its residents.", D:"The town's public amenities makes liveable place for its residents."}, correct:"A",
+ exp:`<p><b>Bước 1:</b> Các tiện ích công cộng của thị trấn khiến nó trở thành một nơi đáng sống cho cư dân.</p>
+ <p><b>Bước 2:</b> Chủ ngữ "public amenities" là danh từ số nhiều nên động từ chia là "make" (không thêm -s); cấu trúc "make + O (it) + a + N" cần tân ngữ đại từ "it" thay cho "the town" và mạo từ "a" trước danh từ số ít "liveable place".</p>
+ <p><b>Bước 3 (Tại sao A đúng):</b> Câu có đủ chủ ngữ số nhiều + động từ đúng dạng "make" + tân ngữ "it" + mạo từ "a" trước "liveable place" - đầy đủ và đúng ngữ pháp nhất.</p>
+ <p><b>Bước 4 (Tại sao B, C, D sai):</b> B chia sai động từ ("makes" cho chủ ngữ số nhiều); C và D thiếu tân ngữ "it" và/hoặc mạo từ "a" trước danh từ đếm được số ít "liveable place".</p>`},
+
+{id:29, section:"Read the following sign or notice and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", cat:"signs",
+ q:"Question 29. What does the sign say?<div class='sign-wrap'><div class='no-parking-sign'><div class='no-row'><span class='no-text'>NO</span><span class='p-circle'>P</span></div><div class='parking-text'>PARKING</div></div></div>",
+ opts:{A:"You can park your car in any place", B:"Do not park your car here", C:"Only customers can park in this area.", D:"You can park your car in nay spot you like."}, correct:"B",
+ exp:`<p><b>Bước 1:</b> Biển báo này có nghĩa là gì? (Nội dung biển: CẤM ĐỖ XE)</p>
+ <p><b>Bước 2:</b> A. Bạn có thể đỗ xe ở bất cứ chỗ nào; B. Không được đỗ xe ở đây; C. Chỉ khách hàng mới được đỗ xe ở khu vực này; D. Bạn có thể đỗ xe ở bất kỳ chỗ nào bạn thích.</p>
+ <p><b>Bước 3 (Tại sao B đúng):</b> Biểu tượng chữ "P" gạch chéo kèm chữ "NO PARKING" là ký hiệu quốc tế mang nghĩa cấm đỗ xe tại khu vực đó.</p>
+ <p><b>Bước 4 (Tại sao A, C, D sai):</b> A và D mang nghĩa cho phép đỗ xe tự do - ngược hoàn toàn với biển cấm; C thêm điều kiện "chỉ khách hàng" không có trong nội dung biển báo gốc.</p>`},
+
+{id:30, section:"Read the following sign or notice and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.", cat:"signs",
+ q:"Question 30. What does the notice say?<div class='notice-box'>Don't keep this soup in the fridge for more than two days after opening it.</div>",
+ opts:{A:"If you open this soup, only keep it in the fridge for two days.", B:"You must open and eat this soup in the next two days.", C:"Put this soup in the fridge as soon as you open it.", D:"If you open this soup, you shouldn't keep it in the fridge."}, correct:"A",
+ exp:`<p><b>Bước 1:</b> Thông báo này có nghĩa là gì? (Nội dung: Không giữ súp này trong tủ lạnh quá 2 ngày sau khi mở nắp)</p>
+ <p><b>Bước 2:</b> A. Nếu mở súp này ra, chỉ giữ trong tủ lạnh tối đa 2 ngày; B. Bạn phải mở và ăn hết súp này trong 2 ngày tới; C. Cho súp này vào tủ lạnh ngay khi mở nắp; D. Nếu mở súp này ra, bạn không nên giữ nó trong tủ lạnh.</p>
+ <p><b>Bước 3 (Tại sao A đúng):</b> "Don't keep... for more than two days after opening" nghĩa là giới hạn thời gian bảo quản tối đa là 2 ngày sau khi mở, đúng với nội dung diễn giải lại ở đáp án A.</p>
+ <p><b>Bước 4 (Tại sao B, C, D sai):</b> B suy diễn thêm yêu cầu "phải ăn hết" không có trong thông báo gốc; C nói về thời điểm cho vào tủ lạnh chứ không phải giới hạn thời gian giữ; D phủ định hoàn toàn việc giữ trong tủ lạnh - sai vì thông báo chỉ giới hạn thời gian chứ không cấm hẳn.</p>`},
+
+{id:31, section:"Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", cat:"reading", passage:"transport",
+ q:"Question 31. What is the passage mainly about?",
+ opts:{A:"The history of public transportation", B:"The benefits and challenges of public transportation in cities", C:"The differences between public transportation in Tokyo and New York.", D:"The environmental impact of private vehicles."}, correct:"B",
+ exp:`<p><b>Bước 1:</b> Đoạn văn chủ yếu nói về điều gì?</p>
+ <p><b>Bước 2:</b> A. Lịch sử giao thông công cộng; B. Lợi ích và thách thức của giao thông công cộng ở các thành phố; C. Sự khác biệt giữa giao thông công cộng Tokyo và New York; D. Tác động môi trường của xe cá nhân.</p>
+ <p><b>Bước 3 (Tại sao B đúng):</b> Bài viết trình bày cả lợi ích (giảm ùn tắc, ô nhiễm, tiết kiệm chi phí) ở đoạn 1-2 lẫn thách thức (cơ sở hạ tầng cũ, thiếu vốn, an toàn) ở đoạn 3, rồi kết luận về tầm quan trọng của đầu tư cải thiện ở đoạn 4 - bao quát đúng cả hai khía cạnh lợi ích và thách thức.</p>
+ <p><b>Bước 4 (Tại sao A, C, D sai):</b> A, C, D chỉ là các chi tiết/ví dụ phụ được đề cập trong bài (Tokyo/New York chỉ là ví dụ minh họa, môi trường chỉ là một lợi ích trong số nhiều lợi ích), không bao quát toàn bộ nội dung chính.</p>`},
+
+{id:32, section:"Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", cat:"reading", passage:"transport",
+ q:'Question 32. The word "punctuality" in paragraph 2 is CLOSEST in meaning to ________.',
+ opts:{A:"Speed", B:"cleanliness", C:"reliability", D:"timeliness"}, correct:"D",
+ exp:`<p><b>Bước 1:</b> Từ "punctuality" ở đoạn 2 có nghĩa gần nhất với từ nào?</p>
+ <p><b>Bước 2:</b> A. Speed: Tốc độ; B. cleanliness: Sự sạch sẽ; C. reliability: Độ tin cậy; D. timeliness: Tính đúng giờ.</p>
+ <p><b>Bước 3 (Tại sao D đúng):</b> "Punctuality" nghĩa là tính đúng giờ, tính chuẩn xác về thời gian - đồng nghĩa gần nhất với "timeliness".</p>
+ <p><b>Bước 4 (Tại sao A, B, C sai):</b> Bài viết liệt kê "punctuality and cleanliness" như hai đặc điểm riêng biệt của hệ thống tàu điện Tokyo, nên "cleanliness" (sạch sẽ) không thể là từ đồng nghĩa của "punctuality"; "speed" (tốc độ) và "reliability" (độ tin cậy) là các khái niệm liên quan nhưng không đồng nghĩa chính xác với "đúng giờ".</p>`},
+
+{id:33, section:"Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", cat:"reading", passage:"transport",
+ q:"Question 33. According to the passage, what is the benefit of public transportation?",
+ opts:{A:"Increased traffic congestion", B:"Reduced emissions", C:"Higher fuel costs", D:"Less safety"}, correct:"B",
+ exp:`<p><b>Bước 1:</b> Theo đoạn văn, lợi ích của giao thông công cộng là gì?</p>
+ <p><b>Bước 2:</b> A. Tăng ùn tắc giao thông; B. Giảm khí thải; C. Chi phí nhiên liệu cao hơn; D. Kém an toàn hơn.</p>
+ <p><b>Bước 3 (Tại sao B đúng):</b> Căn cứ câu trong bài: "public transport systems help to lower emissions and decrease the city's carbon footprint" - giao thông công cộng giúp giảm khí thải, khớp với đáp án B.</p>
+ <p><b>Bước 4 (Tại sao A, C, D sai):</b> Cả 3 đáp án đều ngược lại hoàn toàn với nội dung bài: bài viết nói giao thông công cộng làm giảm ùn tắc (không phải tăng), tiết kiệm chi phí nhiên liệu (không phải tăng chi phí), và không đề cập đến việc kém an toàn hơn.</p>`},
+
+{id:34, section:"Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", cat:"reading", passage:"transport",
+ q:"Question 34. Which of the following is NOT mentioned as a challenge for public transportation?",
+ opts:{A:"Aging infrastructure", B:"Lack of funding", C:"Overcrowding", D:"High fuel costs"}, correct:"D",
+ exp:`<p><b>Bước 1:</b> Ý nào sau đây KHÔNG được nhắc đến như một thách thức của giao thông công cộng?</p>
+ <p><b>Bước 2:</b> A. Cơ sở hạ tầng cũ kỹ; B. Thiếu vốn/ngân sách; C. Tình trạng quá tải; D. Chi phí nhiên liệu cao.</p>
+ <p><b>Bước 3 (Tại sao D đúng):</b> Bài viết chỉ liệt kê các thách thức là "aging infrastructure and lack of funding can lead to delays and overcrowding. Safety and cleanliness are other concerns" - không hề nhắc đến "chi phí nhiên liệu cao" là một thách thức; ngược lại, chi phí nhiên liệu thấp còn được nêu như một lợi ích ở đoạn 2.</p>
+ <p><b>Bước 4 (Tại sao A, B, C sai):</b> Cả A, B, C đều được nêu trực tiếp trong câu "aging infrastructure and lack of funding can lead to delays and overcrowding" ở đoạn 3 của bài.</p>`},
+
+{id:35, section:"Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", cat:"reading", passage:"transport",
+ q:"Question 35. The word <u>increase</u> in the passage is OPPOSITE in meaning to ________.",
+ opts:{A:"Reduce", B:"Improve", C:"Develop", D:"Expand"}, correct:"A",
+ exp:`<p><b>Bước 1:</b> Từ "increase" (tăng lên) trong bài có nghĩa TRÁI NGƯỢC với từ nào?</p>
+ <p><b>Bước 2:</b> A. Reduce (v): Giảm bớt; B. Improve (v): Cải thiện; C. Develop (v): Phát triển; D. Expand (v): Mở rộng.</p>
+ <p><b>Bước 3 (Tại sao A đúng):</b> "Increase" nghĩa là tăng lên về số lượng/mức độ, từ trái nghĩa trực tiếp và chính xác nhất là "reduce" (giảm bớt).</p>
+ <p><b>Bước 4 (Tại sao B, C, D sai):</b> "Improve" (cải thiện), "develop" (phát triển) và "expand" (mở rộng) đều mang sắc thái tích cực gần giống "increase" chứ không trái nghĩa - đây là các từ gây nhiễu do cùng nhóm nghĩa "tăng trưởng/tiến bộ".</p>`},
+
+{id:36, section:"Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", cat:"reading", passage:"transport",
+ q:"Question 36. What is one of the biggest challenges for public transportation systems?",
+ opts:{A:"Too many train lines in small cities.", B:"The difficulty of finding passengers.", C:"Aging infrastructure and lack of funding.", D:"The high cost of private vehicles."}, correct:"C",
+ exp:`<p><b>Bước 1:</b> Một trong những thách thức lớn nhất đối với hệ thống giao thông công cộng là gì?</p>
+ <p><b>Bước 2:</b> A. Quá nhiều tuyến tàu ở thành phố nhỏ; B. Khó khăn trong việc tìm hành khách; C. Cơ sở hạ tầng cũ kỹ và thiếu vốn; D. Chi phí xe cá nhân cao.</p>
+ <p><b>Bước 3 (Tại sao C đúng):</b> Căn cứ trực tiếp câu trong bài: "aging infrastructure and lack of funding can lead to delays and overcrowding" - đây chính là thách thức lớn được bài viết nêu rõ.</p>
+ <p><b>Bước 4 (Tại sao A, B, D sai):</b> Cả 3 đáp án đều không được đề cập trong bài viết, là các chi tiết bịa thêm không có căn cứ trong đoạn văn gốc.</p>`},
+
+{id:37, section:"Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", cat:"cloze", passage:"lovecity",
+ q:"Question 37.",
+ opts:{A:"so that buying daily necessities is quicker and simpler", B:"ranging from parks and recreational spaces to cultural institutions and educational facilities", C:"that are available whenever needed", D:"the combination of these factors collectively contribute to a vibrant and livable urban lifestyle"}, correct:"C",
+ exp:`<p><b>Bước 1:</b> "...the availability of good and reliable health services ________ is an important aspect that ensures a sense of security and well-being."</p>
+ <p><b>Bước 2:</b> Chỗ trống đứng ngay sau "health services" và trước động từ "is", cần một mệnh đề quan hệ bổ nghĩa cho "health services".</p>
+ <p><b>Bước 3 (Tại sao C đúng):</b> "that are available whenever needed" (luôn sẵn có bất cứ khi nào cần) là mệnh đề quan hệ phù hợp để bổ nghĩa cho "health services", hoàn thiện chủ ngữ trước khi đến động từ "is" của câu.</p>
+ <p><b>Bước 4 (Tại sao A, B, D sai):</b> A phù hợp hơn cho ý nói về mua sắm (câu 38); B phù hợp hơn cho ý liệt kê tiện ích công cộng (câu 39); D là câu kết luận tổng quát, chỉ phù hợp đặt ở cuối đoạn (câu 40).</p>`},
+
+{id:38, section:"Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", cat:"cloze", passage:"lovecity",
+ q:"Question 38.",
+ opts:{A:"so that buying daily necessities is quicker and simpler", B:"ranging from parks and recreational spaces to cultural institutions and educational facilities", C:"that are available whenever needed", D:"the combination of these factors collectively contribute to a vibrant and livable urban lifestyle"}, correct:"A",
+ exp:`<p><b>Bước 1:</b> "Second, the convenience of easy shopping with numerous markets and malls, ________."</p>
+ <p><b>Bước 2:</b> Câu đang nói về sự tiện lợi khi mua sắm nhờ có nhiều chợ và trung tâm thương mại, cần một mệnh đề kết quả nêu rõ lợi ích cụ thể của sự tiện lợi đó.</p>
+ <p><b>Bước 3 (Tại sao A đúng):</b> "so that buying daily necessities is quicker and simpler" (giúp việc mua đồ thiết yếu hàng ngày nhanh và đơn giản hơn) nêu đúng kết quả/lợi ích của việc có nhiều chợ, trung tâm mua sắm.</p>
+ <p><b>Bước 4 (Tại sao B, C, D sai):</b> B nói về công viên/tiện ích văn hóa (thuộc câu 39); C nói về dịch vụ y tế (thuộc câu 37); D là câu kết luận chung, không phù hợp đặt giữa đoạn.</p>`},
+
+{id:39, section:"Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", cat:"cloze", passage:"lovecity",
+ q:"Question 39.",
+ opts:{A:"so that buying daily necessities is quicker and simpler", B:"ranging from parks and recreational spaces to cultural institutions and educational facilities", C:"that are available whenever needed", D:"the combination of these factors collectively contribute to a vibrant and livable urban lifestyle"}, correct:"B",
+ exp:`<p><b>Bước 1:</b> "Third, cities offer a wealth of public amenities, ________, making city living a well-rounded and fulfilling experience."</p>
+ <p><b>Bước 2:</b> Câu đang nói về "a wealth of public amenities" (nhiều loại tiện ích công cộng), cần một cụm liệt kê cụ thể các loại tiện ích đó.</p>
+ <p><b>Bước 3 (Tại sao B đúng):</b> "ranging from parks and recreational spaces to cultural institutions and educational facilities" (từ công viên, khu vui chơi đến các thiết chế văn hóa, giáo dục) liệt kê cụ thể phạm vi các tiện ích công cộng vừa nhắc đến.</p>
+ <p><b>Bước 4 (Tại sao A, C, D sai):</b> A nói về việc mua sắm (thuộc câu 38); C nói về dịch vụ y tế (thuộc câu 37); D là câu kết luận chung, không phù hợp đặt giữa đoạn để liệt kê chi tiết.</p>`},
+
+{id:40, section:"Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", cat:"cloze", passage:"lovecity",
+ q:"Question 40.",
+ opts:{A:"so that buying daily necessities is quicker and simpler", B:"ranging from parks and recreational spaces to cultural institutions and educational facilities", C:"that are available whenever needed", D:"the combination of these factors collectively contribute to a vibrant and livable urban lifestyle"}, correct:"D",
+ exp:`<p><b>Bước 1:</b> "In conclusion, ________, and enhance the quality of city life."</p>
+ <p><b>Bước 2:</b> Đây là câu kết luận của cả đoạn văn (bắt đầu bằng "In conclusion"), cần một mệnh đề tổng kết khái quát tất cả các ý đã nêu trước đó (y tế, mua sắm, tiện ích công cộng).</p>
+ <p><b>Bước 3 (Tại sao D đúng):</b> "the combination of these factors collectively contribute to a vibrant and livable urban lifestyle" (sự kết hợp của các yếu tố này cùng nhau tạo nên một lối sống đô thị sống động và đáng sống) đúng là câu tổng kết khái quát toàn bộ các luận điểm đã liệt kê.</p>
+ <p><b>Bước 4 (Tại sao A, B, C sai):</b> A, B, C đều là các chi tiết cụ thể riêng lẻ (mua sắm, tiện ích công cộng, y tế) đã được dùng cho các câu 37-39, không mang tính khái quát tổng kết phù hợp để đặt ở câu kết luận.</p>`}
+];
+
+/* ============ STATE ============ */
+let studentName = "";
+let shuffledQuestions = [];
+let userAnswers = {};
+let checkedQuestions = {};
+let submitted = false;
+let timeLeft = 60*60;
+let timerInterval = null;
+
+/* ============ NAME SCREEN ============ */
+const nameInput = document.getElementById('name-input');
+const startBtn = document.getElementById('start-btn');
+nameInput.addEventListener('input', ()=>{ startBtn.disabled = nameInput.value.trim().length===0; });
+startBtn.disabled = true;
+startBtn.addEventListener('click', ()=>{
+  if(nameInput.value.trim().length===0) return;
+  studentName = nameInput.value.trim();
+  document.getElementById('student-name-display').textContent = studentName;
+  document.getElementById('name-screen').classList.add('hidden');
+  document.getElementById('test-screen').classList.remove('hidden');
+  buildTest();
+  startTimer();
+});
+
+/* ============ BUILD TEST ============ */
+function buildTest(){
+  shuffledQuestions = QUESTIONS.map(q=>{
+    const letters = ['A','B','C','D'];
+    const entries = letters.map(l=>({letter:l, text:q.opts[l]}));
+    const shuffled = shuffleArray(entries);
+    return {...q, shuffledOpts: shuffled};
+  });
+
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+  let lastSection = '';
+  let lastPassage = '';
+
+  shuffledQuestions.forEach(q=>{
+    if(q.section !== lastSection){
+      lastSection = q.section;
+      const h = document.createElement('div');
+      h.className = 'section-title';
+      h.innerHTML = `<span>${q.section}</span>`;
+      container.appendChild(h);
+    }
+    if(q.passage && q.passage !== lastPassage){
+      lastPassage = q.passage;
+      const p = PASSAGES[q.passage];
+      const pdiv = document.createElement('div');
+      pdiv.className = 'passage-card';
+      pdiv.innerHTML = `<div class="p-title">${p.title}</div><div class="passage-text">${p.html}</div>`;
+      container.appendChild(pdiv);
+    } else if(!q.passage){
+      lastPassage = '';
+    }
+
+    const rawQ = q.q.replace(new RegExp('^Question\\s*'+q.id+'\\.\\s*'), '');
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'qcard-'+q.id;
+    card.innerHTML = `
+      <div class="q-num">Question ${q.id}</div>
+      ${rawQ.trim() ? `<div class="q-text">${rawQ}</div>` : ''}
+      <div class="options" id="opts-${q.id}"></div>
+      <button class="check-btn" id="checkbtn-${q.id}" disabled>🔍 Check Answer</button>
+      <div class="explain-box" id="exp-${q.id}">
+        <div class="explain-title">💡 Detailed Explanation</div>
+        ${q.exp}
+      </div>
+    `;
+    container.appendChild(card);
+
+    const optsWrap = card.querySelector('#opts-'+q.id);
+    const checkBtn = card.querySelector('#checkbtn-'+q.id);
+
+    q.shuffledOpts.forEach(o=>{
+      const btn = document.createElement('button');
+      btn.className='opt';
+      btn.dataset.letter = o.letter;
+      btn.innerHTML = `<span class="opt-letter">${o.letter}</span><span>${o.text}</span>`;
+      btn.addEventListener('click', ()=>{
+        if(submitted || checkedQuestions[q.id]) return;
+        userAnswers[q.id] = o.letter;
+        optsWrap.querySelectorAll('.opt').forEach(b=>b.classList.remove('selected'));
+        btn.classList.add('selected');
+        checkBtn.disabled = false;
+      });
+      optsWrap.appendChild(btn);
+    });
+
+    checkBtn.addEventListener('click', ()=>{
+      checkSingleQuestion(q.id);
+    });
+  });
+}
+
+/* ============ CHECK SINGLE QUESTION ============ */
+function checkSingleQuestion(id){
+  if(checkedQuestions[id]) return;
+  const q = shuffledQuestions.find(x=>x.id===id);
+  const chosen = userAnswers[id];
+  if(!chosen) return;
+  checkedQuestions[id] = true;
+
+  const isCorrect = chosen === q.correct;
+  const optsWrap = document.getElementById('opts-'+id);
+  optsWrap.querySelectorAll('.opt').forEach(b=>{
+    b.classList.add('disabled');
+    const letter = b.dataset.letter;
+    if(letter === q.correct){
+      b.classList.add('correct');
+    } else if(letter === chosen && !isCorrect){
+      b.classList.add('wrong');
+    }
+  });
+  document.getElementById('exp-'+id).classList.add('show');
+
+  const checkBtn = document.getElementById('checkbtn-'+id);
+  checkBtn.disabled = true;
+  checkBtn.classList.add('done');
+  checkBtn.textContent = isCorrect ? '✔ Correct!' : '✔ Checked';
+
+  const card = document.getElementById('qcard-'+id);
+  const rect = card.getBoundingClientRect();
+  const originY = rect.top + window.scrollY;
+
+  if(isCorrect){
+    playDing();
+    burstConfetti(45, originY);
+  } else {
+    playBuzz();
+  }
+}
+
+/* ============ TIMER ============ */
+function startTimer(){
+  updateTimerDisplay();
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    updateTimerDisplay();
+    if(timeLeft<=0){
+      clearInterval(timerInterval);
+      gradeTest();
+    }
+  },1000);
+}
+function updateTimerDisplay(){
+  const m = Math.floor(timeLeft/60);
+  const s = timeLeft%60;
+  const el = document.getElementById('timer');
+  el.textContent = `⏰ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  if(timeLeft <= 300){ el.classList.add('warning'); } else { el.classList.remove('warning'); }
+}
+
+/* ============ HIGHLIGHT MODE ============ */
+let highlightMode = false;
+const hlBtn = document.getElementById('highlight-toggle');
+hlBtn.addEventListener('click', ()=>{
+  highlightMode = !highlightMode;
+  hlBtn.classList.toggle('active', highlightMode);
+  hlBtn.textContent = highlightMode ? '🖍️ Highlighting ON (tap to turn off)' : '🖍️ Turn on Highlight';
+});
+document.addEventListener('mouseup', ()=>{
+  if(!highlightMode) return;
+  const sel = window.getSelection();
+  if(!sel || sel.isCollapsed || sel.rangeCount===0) return;
+  const range = sel.getRangeAt(0);
+  const container = range.commonAncestorContainer;
+  const parentEl = container.nodeType===3 ? container.parentElement : container;
+  if(!parentEl.closest('.passage-text') && !parentEl.closest('.q-text')) return;
+  try{
+    const mark = document.createElement('mark');
+    range.surroundContents(mark);
+    sel.removeAllRanges();
+  }catch(e){ /* ignore cross-node selection errors */ }
+});
+
+/* ============ SUBMIT & GRADE ============ */
+document.getElementById('submit-btn').addEventListener('click', ()=>{
+  gradeTest();
+});
+
+function gradeTest(){
+  if(submitted) return;
+  submitted = true;
+  clearInterval(timerInterval);
+  document.getElementById('submit-btn').disabled = true;
+  document.getElementById('submit-btn').textContent = '🔒 Submitted';
+
+  let score = 0;
+  const catStats = {};
+  Object.keys(CATEGORIES).forEach(c=>catStats[c]={total:0,correct:0});
+
+  shuffledQuestions.forEach(q=>{
+    catStats[q.cat].total++;
+    if(!checkedQuestions[q.id]){
+      if(userAnswers[q.id]){
+        checkSingleQuestionSilent(q.id);
+      } else {
+        const optsWrap = document.getElementById('opts-'+q.id);
+        optsWrap.querySelectorAll('.opt').forEach(b=>{
+          b.classList.add('disabled');
+          if(b.dataset.letter === q.correct) b.classList.add('correct');
+        });
+        document.getElementById('exp-'+q.id).classList.add('show');
+        const checkBtn = document.getElementById('checkbtn-'+q.id);
+        checkBtn.disabled = true;
+        checkBtn.textContent = '⏱️ Not answered';
+      }
+    }
+    const optsWrap2 = document.getElementById('opts-'+q.id);
+    optsWrap2.querySelectorAll('.opt').forEach(b=>b.classList.add('disabled'));
+
+    if(userAnswers[q.id] === q.correct){ score++; catStats[q.cat].correct++; }
+  });
+
+  const pct = score/shuffledQuestions.length;
+  if(pct >= 0.5) playFanfare(); else playBuzz();
+  burstConfetti(180, window.scrollY+150);
+
+  showResult(score, catStats);
+}
+
+function checkSingleQuestionSilent(id){
+  checkedQuestions[id] = true;
+  const q = shuffledQuestions.find(x=>x.id===id);
+  const chosen = userAnswers[id];
+  const isCorrect = chosen === q.correct;
+  const optsWrap = document.getElementById('opts-'+id);
+  optsWrap.querySelectorAll('.opt').forEach(b=>{
+    b.classList.add('disabled');
+    const letter = b.dataset.letter;
+    if(letter === q.correct){ b.classList.add('correct'); }
+    else if(letter === chosen && !isCorrect){ b.classList.add('wrong'); }
+  });
+  document.getElementById('exp-'+id).classList.add('show');
+  const checkBtn = document.getElementById('checkbtn-'+id);
+  checkBtn.disabled = true;
+  checkBtn.classList.add('done');
+  checkBtn.textContent = isCorrect ? '✔ Correct!' : '✔ Checked';
+}
+
+function showResult(score, catStats){
+  const resultEl = document.getElementById('result-screen');
+  resultEl.classList.remove('hidden');
+  document.getElementById('result-name').textContent = studentName;
+  document.getElementById('score-num').textContent = `${score}/${shuffledQuestions.length}`;
+  resultEl.scrollIntoView({behavior:'smooth', block:'start'});
+
+  const pct = score/shuffledQuestions.length*100;
+  const levelTag = document.getElementById('level-tag');
+  let levelClass='level-weak', levelText='⚠️ Weakness - Needs more effort';
+  if(pct>80){ levelClass='level-mastered'; levelText='🏆 Mastered'; }
+  else if(pct>=50){ levelClass='level-practice'; levelText='📘 Needs Practice'; }
+  levelTag.className = 'level-tag '+levelClass;
+  levelTag.textContent = levelText;
+
+  const tbody = document.getElementById('matrix-body');
+  tbody.innerHTML='';
+  let weakest = null;
+  Object.keys(CATEGORIES).forEach(c=>{
+    const st = catStats[c];
+    if(st.total===0) return;
+    const p = Math.round(st.correct/st.total*100);
+    let tagText='Good';
+    if(p<50){tagText='Weak';} else if(p<80){tagText='Fair';}
+    if(weakest===null || p < weakest.p){ weakest = {cat:c, p, ...st}; }
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${CATEGORIES[c]}</td>
+      <td>${st.total}</td>
+      <td>${st.correct}</td>
+      <td style="min-width:110px;">
+        <div class="bar-bg"><div class="bar-fill" style="width:${p}%; background:${p<50?'var(--red)':p<80?'var(--yellow)':'var(--green)'};"></div></div>
+        <span style="font-size:0.78rem;">${p}%</span>
+      </td>
+      <td><span class="tag-mini" style="background:${p<50?'var(--red)':p<80?'#d8a53d':'var(--green)'}">${tagText}</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  const rootCauseEl = document.getElementById('root-cause');
+  if(weakest){
+    const advice = ROOT_CAUSE_ADVICE[weakest.cat] || "Em nên ôn tập lại kỹ càng phần kiến thức này, làm thêm bài tập bổ trợ và trao đổi với giáo viên những chỗ chưa hiểu rõ.";
+    rootCauseEl.innerHTML = `
+      <b>🔍 Root-Cause Analysis:</b><br>
+      Your weakest knowledge area right now is <b>${CATEGORIES[weakest.cat]}</b> (${weakest.correct}/${weakest.total} correct, ${weakest.p}%).<br><br>
+      ${advice}
+    `;
+  } else {
+    rootCauseEl.innerHTML = `<b>🔍 Comment:</b> Great job — your performance is well-balanced across all knowledge areas. Keep up the good work!`;
+  }
+}
+
+const ROOT_CAUSE_ADVICE = {
+  phonetics: "Em còn nhầm lẫn về cách phát âm nguyên âm và quy tắc trọng âm trong từ nhiều âm tiết. Cô khuyên em luyện nghe - đọc to từng từ mới kèm phiên âm IPA mỗi ngày, và lập bảng ghi nhớ các mẫu trọng âm phổ biến (danh từ ghép thường nhấn âm 1, động từ 2 âm tiết thường nhấn âm 2...).",
+  vocab: "Em cần bổ sung thêm vốn từ vựng và cụm động từ (phrasal verbs) theo chủ đề City Life, đặc biệt các collocation thường gặp (run out of, be known for, packed with...). Cô khuyên em lập sổ tay ghi cụm từ theo chủ đề kèm ví dụ câu thực tế thay vì học từ đơn lẻ.",
+  cloze: "Em cần luyện thêm kỹ năng đoán nghĩa từ dựa vào ngữ cảnh xung quanh chỗ trống, đặc biệt phân biệt giới từ, liên từ và cấu trúc ngữ pháp phù hợp (mệnh đề vs cụm danh từ). Cô khuyên em đọc kỹ câu trước và sau chỗ trống, xác định từ loại cần điền trước khi chọn đáp án.",
+  cohesion: "Em còn lúng túng khi xác định vai trò của các từ nối (Firstly, Moreover, However, Additionally, Finally...) để sắp xếp mạch văn logic. Cô khuyên em luyện tập nhận diện chức năng của từng loại từ nối (liệt kê, bổ sung, tương phản, kết luận) và thực hành sắp xếp đoạn văn ngắn mỗi ngày.",
+  transform: "Em cần ôn lại các cấu trúc viết lại câu và xây dựng câu từ từ gợi ý, đặc biệt là các cấu trúc so sánh, mệnh đề nguyên nhân (because/because of) và cách chia động từ theo chủ ngữ. Cô khuyên em làm thêm bài tập transformation theo từng chủ điểm ngữ pháp cụ thể.",
+  signs: "Em cần luyện thêm kỹ năng đọc hiểu biển báo, thông báo công cộng thường gặp trong đời sống thực tế. Cô khuyên em tìm hiểu thêm các loại biển báo/thông báo tiếng Anh phổ biến và tập diễn giải lại ý nghĩa bằng lời văn của mình.",
+  reading: "Em cần rèn luyện kỹ năng đọc lướt tìm ý chính (skimming) và đọc kỹ tìm chi tiết (scanning) để trả lời câu hỏi đọc hiểu chính xác hơn, tránh suy diễn khi không có căn cứ rõ trong bài. Cô khuyên em luyện đọc các đoạn văn ngắn mỗi ngày và tập gạch chân từ khóa liên quan đến câu hỏi trước khi chọn đáp án."
+};
+</script>
+</body>
+</html>
